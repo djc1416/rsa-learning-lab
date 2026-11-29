@@ -70,26 +70,33 @@ Then execute the program in Windows PowerShell:
 
 Modular exponentiation is a fundamental operation in RSA. RSA encryption and decryption use expressions of the form:
 
-\[
+$$
 c = m^e \bmod n
-\]
+$$
 
-\[
+$$
 m = c^d \bmod n
-\]
+$$
 
 where \(m\) represents a message block, \(e\) and \(d\) are the public and private exponents, and \(n\) is the RSA modulus.
 
 This implementation demonstrates the underlying mathematical operation. It is an educational example, not a complete RSA implementation, and it must not be used to protect real data.
 
-## 4. Limitations and future improvements
+## 4. Implementation Notes and Limitations
 
-- Validate the input parameters, including the modulus and exponent.
-- Add tests covering different bases, exponents, and moduli.
-- Address integer overflow when working with larger values.
-- Explore how modular exponentiation is used in RSA encryption and decryption.
+The C++ implementation includes input validation, automated tests, and overflow-safe modular arithmetic for the supported integer operations.
 
-The goal is to build a clear understanding of the mathematical foundations before extending the implementation further.
+The project focuses on demonstrating the mathematical foundations and algorithms behind RSA through small, understandable examples.
+
+### Current Limitations
+
+- The implementation uses relatively small integer values for educational demonstrations.
+- Trial division becomes computationally expensive for sufficiently large integers.
+- The RSA implementation does not include cryptographic padding schemes such as OAEP.
+- The project does not implement the security safeguards required for production cryptographic systems.
+
+All implementations are intended exclusively for educational purposes and must not be used to protect real data.
+
 
 ## 5. Automated tests
 
@@ -174,9 +181,9 @@ Starting from 2, the algorithm checks whether each candidate divisor divides the
 
 The search continues while:
 
-\[
+$$
 i \leq \frac{n}{i}
-\]
+$$
 
 This condition is equivalent to checking divisors up to the square root of the input number, without calculating \(i^2\) directly.
 
@@ -184,9 +191,9 @@ If a divisor is found, the algorithm returns the two factors.Otherwise, the numb
 
 **Time complexity:** The worst-case time complexity is:
 
-\[
+$$
 O(\sqrt{n})
-\]
+$$
 
 This is because, in the worst case, the algorithm must check every candidate divisor up to the square root of the input.
 
@@ -271,9 +278,9 @@ The algorithm examines candidate divisors starting from 2 and continues until it
 
 The final result is:
 
-\[
+$$
 3233 = 53 \times 61
-\]
+$$
 
 The demonstration reports 52 attempts.
 
@@ -343,25 +350,25 @@ It then uses the `extendedGCD()` function to calculate:
 
 The Bézout identity is:
 
-\[
+$$
 a \cdot x + m \cdot y = \gcd(a,m)
-\]
+$$
 
 ### Modular Inverse Condition
 
 A modular inverse exists if and only if:
 
-\[
+$$
 \gcd(a,m)=1
-\]
+$$
 
 When this condition is satisfied, the modular inverse is calculated using the coefficient `x`, normalized to the range from `0` to `m-1`.
 
 The result is verified with:
 
-\[
+$$
 (a \cdot a^{-1}) \bmod m = 1
-\]
+$$
 
 If the GCD is different from 1, the program reports that the modular inverse does not exist.
 
@@ -428,3 +435,71 @@ The test file `test_modular_inverse_demo.cpp` checks:
 All five tests passed.
 
 **Educational note:** This implementation is intended for learning and experimentation with small integer values. It is not designed for production cryptographic use.
+
+## 11. Euler's Totient Function
+
+The C++ implementation includes Euler's Totient Function, which calculates the number of positive integers up to a given integer \(n\) that are relatively prime to \(n\).
+
+The implementation is available in:
+
+- `rsa/euler_totient.hpp`
+- `rsa/euler_totient_demo.cpp`
+
+### Mathematical Foundation
+
+Euler's Totient Function is commonly denoted by \(\phi(n)\).
+
+When the distinct prime factors of \(n\) are known, it can be calculated using:
+
+$$
+\phi(n) = n \prod_{p \mid n} \left(1-\frac{1}{p}\right)
+$$
+
+where \(p\) represents each distinct prime factor of \(n\).
+
+### Example
+
+For:
+
+$$
+n = 12
+$$
+
+The distinct prime factors are 2 and 3.
+
+Therefore:
+
+$$
+\phi(12) = 12 \left(1-\frac{1}{2}\right)
+\left(1-\frac{1}{3}\right)
+$$
+
+$$
+\phi(12) = 4
+$$
+
+The four positive integers relatively prime to 12 are:
+
+```text
+1, 5, 7, 11
+```
+
+### Connection to RSA
+
+Euler's Totient Function is essential to RSA key generation.
+
+For two distinct prime numbers \(p\) and \(q\), the RSA totient is calculated as:
+
+$$
+\phi(n) = (p-1)(q-1)
+$$
+
+This value is used when calculating the private exponent.
+
+### Tests
+
+The implementation includes automated tests covering different input values and mathematical properties of the function.
+
+The test suite contains nine test cases, all of which passed during development.
+
+**Educational note:** This implementation demonstrates the mathematical role of Euler's Totient Function in RSA and is intended exclusively for educational purposes.
