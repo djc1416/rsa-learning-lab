@@ -84,7 +84,7 @@ This implementation demonstrates the underlying mathematical operation. It is an
 
 ## 4. Implementation Notes and Limitations
 
-The C++ implementation includes input validation, automated tests, and overflow-safe modular arithmetic for the supported integer operations.
+The C++ implementation includes input validation, automated tests, and overflow safe modular arithmetic for the supported integer operations.
 
 The project focuses on demonstrating the mathematical foundations and algorithms behind RSA through small, understandable examples.
 
@@ -503,3 +503,48 @@ The implementation includes automated tests covering different input values and 
 The test suite contains nine test cases, all of which passed during development.
 
 **Educational note:** This implementation demonstrates the mathematical role of Euler's Totient Function in RSA and is intended exclusively for educational purposes.
+
+## 12. Prime Factorization
+
+The C++ implementation includes a prime factorization module that decomposes a positive integer into its prime factors.
+
+The implementation is available in:
+
+- `rsa/prime_factorization.hpp`
+- `rsa/test_prime_factorization.cpp`
+
+### Implementation
+
+The module provides the `findPrimeFactors()` function, which identifies the prime factors of a given integer.
+
+The algorithm repeatedly divides the input number by its smallest available prime divisor until the remaining value is 1 or no further division is possible.
+
+The resulting factors represent the prime decomposition of the original number.
+
+### Example
+
+For the input:
+
+```text
+60
+```
+
+The prime factorization is:
+
+$$
+60 = 2 \times 2 \times 3 \times 5
+$$
+
+Or, using exponent notation:
+
+$$
+60 = 2^2 \times 3 \times 5
+$$
+
+### Tests
+
+The test suite `test_prime_factorization.cpp` checks the prime factorization implementation using different input values and edge cases.
+
+**Test results:** 7 tests passed.
+
+**Educational purpose:** This module demonstrates the fundamental theorem of arithmetic and the role of prime factorization in number theory and RSA cryptography.
